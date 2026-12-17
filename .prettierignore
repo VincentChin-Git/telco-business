@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+out/
+coverage/
+
+# Generated files
+generated/
+*.tsbuildinfo
+
+# Prisma generated client
+apps/api/src/generated/
+
+# Testing
+.nyc_output/
+.vitest/
+test-results/
+playwright-report/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Logs
+logs/
+*.log
+
+# Cache
+.cache/
+.vite/
+.parcel-cache/
+
+# IDE
+.idea/
