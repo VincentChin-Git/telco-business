@@ -1,11 +1,5 @@
-import { resolve } from 'node:path';
-import { config } from 'dotenv';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from '../generated/prisma/client';
-
-config({
-  path: resolve(import.meta.dirname, '../../.env'),
-});
+import { PrismaClient } from '@/generated/prisma/client';
 
 const connectionString = process.env.DATABASE_URL;
 

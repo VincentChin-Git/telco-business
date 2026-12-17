@@ -10,7 +10,10 @@
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "tsc": "pnpm -r tsc",
-    "check": "pnpm lint:fix && pnpm format && pnpm tsc"
+    "check": "pnpm lint:fix && pnpm format && pnpm tsc",
+    "dev": "pnpm -r dev",
+    "dev:api": "pnpm --filter @telco/api dev",
+    "dev:web": "pnpm --filter @telco/web dev"
   },
   "keywords": [],
   "author": "Vincent Chin",

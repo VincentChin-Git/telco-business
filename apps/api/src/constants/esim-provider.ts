@@ -29,6 +29,11 @@ export const ESIM_PROVIDER = {
       STATUS_EVENT_DELAYS_MS: [30_000, 60_000, 600_000],
     },
   },
+
+  TOKEN: {
+    REDIS_KEY_PREFIX: 'integrations:esim-provider',
+    REDIS_TTL_BUFFER_SECONDS: 60,
+  },
 } as const;
 
 // API endpoints
