@@ -1,0 +1,33 @@
+model EsimDestination {
+    id String @id @default(cuid())
+
+    // Internal identifier, e.g. HK_MO, CN, VN
+    code String @unique
+    name String
+
+    // Provider country codes belonging to this destination
+    countryCodes String[] @map("country_codes")
+
+    isActive  Boolean @default(true) @map("is_active")
+    sortOrder Int     @default(0) @map("sort_order")
+
+    products EsimProductDestination[]
+
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @updatedAt @map("updated_at")
+
+    @@map("esim_destinations")
+}
+
+model EsimProductDestination {
+    productId     String @map("product_id")
+    destinationId String @map("destination_id")
+
+    product EsimProduct @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+    destination EsimDestination @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+
+    @@id([productId, destinationId])
+    @@index([destinationId])
+    @@map("esim_product_destinations")
+}

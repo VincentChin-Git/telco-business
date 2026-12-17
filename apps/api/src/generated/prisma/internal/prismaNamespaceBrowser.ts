@@ -51,7 +51,12 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-
+  Currency: 'Currency',
+  EsimCardType: 'EsimCardType',
+  EsimDestination: 'EsimDestination',
+  EsimProductDestination: 'EsimProductDestination',
+  EsimProduct: 'EsimProduct',
+  Setting: 'Setting'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -68,4 +73,146 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
+
+
+export const CurrencyScalarFieldEnum = {
+  id: 'id',
+  fromCurrency: 'fromCurrency',
+  toCurrency: 'toCurrency',
+  exchangeRate: 'exchangeRate',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CurrencyScalarFieldEnum = (typeof CurrencyScalarFieldEnum)[keyof typeof CurrencyScalarFieldEnum]
+
+
+export const EsimCardTypeScalarFieldEnum = {
+  id: 'id',
+  cardType: 'cardType',
+  timeZone: 'timeZone',
+  renewFlag: 'renewFlag',
+  supportGetUsage: 'supportGetUsage',
+  renewCount: 'renewCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EsimCardTypeScalarFieldEnum = (typeof EsimCardTypeScalarFieldEnum)[keyof typeof EsimCardTypeScalarFieldEnum]
+
+
+export const EsimDestinationScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  countryCodes: 'countryCodes',
+  isActive: 'isActive',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EsimDestinationScalarFieldEnum = (typeof EsimDestinationScalarFieldEnum)[keyof typeof EsimDestinationScalarFieldEnum]
+
+
+export const EsimProductDestinationScalarFieldEnum = {
+  productId: 'productId',
+  destinationId: 'destinationId'
+} as const
+
+export type EsimProductDestinationScalarFieldEnum = (typeof EsimProductDestinationScalarFieldEnum)[keyof typeof EsimProductDestinationScalarFieldEnum]
+
+
+export const EsimProductScalarFieldEnum = {
+  id: 'id',
+  productCode: 'productCode',
+  productName: 'productName',
+  productType: 'productType',
+  countryCodeList: 'countryCodeList',
+  mccList: 'mccList',
+  netPrice: 'netPrice',
+  providerCurrency: 'providerCurrency',
+  periodType: 'periodType',
+  usagePeriod: 'usagePeriod',
+  validityPeriod: 'validityPeriod',
+  dataLimited: 'dataLimited',
+  dataTotal: 'dataTotal',
+  dataUnit: 'dataUnit',
+  highSpeed: 'highSpeed',
+  limitSpeed: 'limitSpeed',
+  activeType: 'activeType',
+  ruleDesc: 'ruleDesc',
+  cardType: 'cardType',
+  providerLastModifiedAt: 'providerLastModifiedAt',
+  providerRawData: 'providerRawData',
+  internalName: 'internalName',
+  internalDescription: 'internalDescription',
+  internalNotes: 'internalNotes',
+  pricingMode: 'pricingMode',
+  markupMultiplier: 'markupMultiplier',
+  sellingPrice: 'sellingPrice',
+  sellingCurrency: 'sellingCurrency',
+  isActive: 'isActive',
+  syncedAt: 'syncedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EsimProductScalarFieldEnum = (typeof EsimProductScalarFieldEnum)[keyof typeof EsimProductScalarFieldEnum]
+
+
+export const SettingScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  label: 'label',
+  value: 'value',
+  description: 'description',
+  category: 'category',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SettingScalarFieldEnum = (typeof SettingScalarFieldEnum)[keyof typeof SettingScalarFieldEnum]
+
+
+export const SortOrder = {
+  asc: 'asc',
+  desc: 'desc'
+} as const
+
+export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

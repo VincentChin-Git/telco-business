@@ -17,4 +17,33 @@ import * as Prisma from './internal/prismaNamespaceBrowser'
 export { Prisma }
 export * as $Enums from './enums'
 export * from './enums';
-
+/**
+ * Model Currency
+ * 
+ */
+export type Currency = Prisma.CurrencyModel
+/**
+ * Model EsimCardType
+ * 
+ */
+export type EsimCardType = Prisma.EsimCardTypeModel
+/**
+ * Model EsimDestination
+ * 
+ */
+export type EsimDestination = Prisma.EsimDestinationModel
+/**
+ * Model EsimProductDestination
+ * 
+ */
+export type EsimProductDestination = Prisma.EsimProductDestinationModel
+/**
+ * Model EsimProduct
+ * 
+ */
+export type EsimProduct = Prisma.EsimProductModel
+/**
+ * Model Setting
+ * 
+ */
+export type Setting = Prisma.SettingModel

@@ -1,0 +1,17 @@
+model EsimCardType {
+    id String @id @default(cuid())
+
+    // Provider card information
+    cardType        String  @unique @map("card_type")
+    timeZone        String  @map("time_zone")
+    renewFlag       Boolean @map("renew_flag")
+    supportGetUsage Boolean @map("support_get_usage")
+    renewCount      Int     @map("renew_count")
+
+    products EsimProduct[]
+
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @updatedAt @map("updated_at")
+
+    @@map("esim_card_types")
+}

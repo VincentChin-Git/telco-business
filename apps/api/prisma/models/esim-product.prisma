@@ -1,0 +1,74 @@
+model EsimProduct {
+    id String @id @default(cuid())
+
+    // Provider product information
+    productCode String          @unique @map("product_code")
+    productName String          @map("product_name")
+    productType EsimProductType @map("product_type")
+
+    countryCodeList String[] @map("country_code_list")
+    mccList         String[] @map("mcc_list") // absent in json
+
+    // Provider pricing
+    netPrice         Decimal @map("net_price") @db.Decimal(12, 6)
+    providerCurrency String  @default("USD") @map("provider_currency")
+
+    // Product validity
+    // 0 = 24 hours
+    // 1 = Calendar days
+    periodType     Int? @map("period_type") // absent in json
+    usagePeriod    Int  @map("usage_period")
+    validityPeriod Int  @map("validity_period")
+
+    // Data allowance
+    // Y = Limited, N = Unlimited
+    dataLimited String   @map("data_limited")
+    dataTotal   Decimal? @map("data_total") @db.Decimal(12, 4)
+    dataUnit    String?  @map("data_unit")
+
+    highSpeed  Decimal? @map("high_speed") @db.Decimal(12, 4)
+    limitSpeed Decimal? @map("limit_speed") @db.Decimal(12, 4) // absent in json
+
+    // Activation
+    activeType EsimActivationType @map("active_type")
+
+    // Additional provider information
+    ruleDesc String @map("rule_desc")
+
+    cardType String?       @map("card_type") // absent in json
+    card     EsimCardType? @relation(fields: [cardType], references: [cardType], onDelete: SetNull, onUpdate: Cascade)
+
+    providerLastModifiedAt DateTime? @map("provider_last_modified_at")
+    providerRawData        Json?     @map("provider_raw_data")
+
+    // Internal product information
+    internalName        String? @map("internal_name")
+    internalDescription String? @map("internal_description")
+    internalNotes       String? @map("internal_notes")
+
+    // Internal pricing
+    pricingMode      EsimPricingMode @default(AUTOMATIC) @map("pricing_mode")
+    markupMultiplier Decimal         @default(1.5) @map("markup_multiplier") @db.Decimal(8, 4)
+
+    sellingPrice    Decimal @map("selling_price") @db.Decimal(12, 2)
+    sellingCurrency String  @default("MYR") @map("selling_currency")
+
+    // Internal catalogue management
+    isActive  Boolean @default(true) @map("is_active")
+   
+    // Internal destination grouping
+    destinations EsimProductDestination[]
+
+    // Provider synchronisation
+    syncedAt DateTime? @map("synced_at")
+
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @updatedAt @map("updated_at")
+
+    @@index([productType])
+    @@index([isActive])
+    @@index([cardType])
+    @@index([providerLastModifiedAt])
+    @@index([sellingPrice])
+    @@map("esim_products")
+}

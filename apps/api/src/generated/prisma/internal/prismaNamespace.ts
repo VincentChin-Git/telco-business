@@ -397,7 +397,12 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 
 export const ModelName = {
-
+  Currency: 'Currency',
+  EsimCardType: 'EsimCardType',
+  EsimDestination: 'EsimDestination',
+  EsimProductDestination: 'EsimProductDestination',
+  EsimProduct: 'EsimProduct',
+  Setting: 'Setting'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -413,10 +418,455 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: never
+    modelProps: "currency" | "esimCardType" | "esimDestination" | "esimProductDestination" | "esimProduct" | "setting"
     txIsolationLevel: TransactionIsolationLevel
   }
-  model: {}
+  model: {
+    Currency: {
+      payload: Prisma.$CurrencyPayload<ExtArgs>
+      fields: Prisma.CurrencyFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CurrencyFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CurrencyPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CurrencyFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CurrencyPayload>
+        }
+        findFirst: {
+          args: Prisma.CurrencyFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CurrencyPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CurrencyFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CurrencyPayload>
+        }
+        findMany: {
+          args: Prisma.CurrencyFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CurrencyPayload>[]
+        }
+        create: {
+          args: Prisma.CurrencyCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CurrencyPayload>
+        }
+        createMany: {
+          args: Prisma.CurrencyCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CurrencyCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CurrencyPayload>[]
+        }
+        delete: {
+          args: Prisma.CurrencyDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CurrencyPayload>
+        }
+        update: {
+          args: Prisma.CurrencyUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CurrencyPayload>
+        }
+        deleteMany: {
+          args: Prisma.CurrencyDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CurrencyUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CurrencyUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CurrencyPayload>[]
+        }
+        upsert: {
+          args: Prisma.CurrencyUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CurrencyPayload>
+        }
+        aggregate: {
+          args: Prisma.CurrencyAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCurrency>
+        }
+        groupBy: {
+          args: Prisma.CurrencyGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CurrencyGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CurrencyCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CurrencyCountAggregateOutputType> | number
+        }
+      }
+    }
+    EsimCardType: {
+      payload: Prisma.$EsimCardTypePayload<ExtArgs>
+      fields: Prisma.EsimCardTypeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EsimCardTypeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimCardTypePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EsimCardTypeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimCardTypePayload>
+        }
+        findFirst: {
+          args: Prisma.EsimCardTypeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimCardTypePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EsimCardTypeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimCardTypePayload>
+        }
+        findMany: {
+          args: Prisma.EsimCardTypeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimCardTypePayload>[]
+        }
+        create: {
+          args: Prisma.EsimCardTypeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimCardTypePayload>
+        }
+        createMany: {
+          args: Prisma.EsimCardTypeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EsimCardTypeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimCardTypePayload>[]
+        }
+        delete: {
+          args: Prisma.EsimCardTypeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimCardTypePayload>
+        }
+        update: {
+          args: Prisma.EsimCardTypeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimCardTypePayload>
+        }
+        deleteMany: {
+          args: Prisma.EsimCardTypeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EsimCardTypeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EsimCardTypeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimCardTypePayload>[]
+        }
+        upsert: {
+          args: Prisma.EsimCardTypeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimCardTypePayload>
+        }
+        aggregate: {
+          args: Prisma.EsimCardTypeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEsimCardType>
+        }
+        groupBy: {
+          args: Prisma.EsimCardTypeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EsimCardTypeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EsimCardTypeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EsimCardTypeCountAggregateOutputType> | number
+        }
+      }
+    }
+    EsimDestination: {
+      payload: Prisma.$EsimDestinationPayload<ExtArgs>
+      fields: Prisma.EsimDestinationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EsimDestinationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimDestinationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EsimDestinationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimDestinationPayload>
+        }
+        findFirst: {
+          args: Prisma.EsimDestinationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimDestinationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EsimDestinationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimDestinationPayload>
+        }
+        findMany: {
+          args: Prisma.EsimDestinationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimDestinationPayload>[]
+        }
+        create: {
+          args: Prisma.EsimDestinationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimDestinationPayload>
+        }
+        createMany: {
+          args: Prisma.EsimDestinationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EsimDestinationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimDestinationPayload>[]
+        }
+        delete: {
+          args: Prisma.EsimDestinationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimDestinationPayload>
+        }
+        update: {
+          args: Prisma.EsimDestinationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimDestinationPayload>
+        }
+        deleteMany: {
+          args: Prisma.EsimDestinationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EsimDestinationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EsimDestinationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimDestinationPayload>[]
+        }
+        upsert: {
+          args: Prisma.EsimDestinationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimDestinationPayload>
+        }
+        aggregate: {
+          args: Prisma.EsimDestinationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEsimDestination>
+        }
+        groupBy: {
+          args: Prisma.EsimDestinationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EsimDestinationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EsimDestinationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EsimDestinationCountAggregateOutputType> | number
+        }
+      }
+    }
+    EsimProductDestination: {
+      payload: Prisma.$EsimProductDestinationPayload<ExtArgs>
+      fields: Prisma.EsimProductDestinationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EsimProductDestinationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductDestinationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EsimProductDestinationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductDestinationPayload>
+        }
+        findFirst: {
+          args: Prisma.EsimProductDestinationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductDestinationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EsimProductDestinationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductDestinationPayload>
+        }
+        findMany: {
+          args: Prisma.EsimProductDestinationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductDestinationPayload>[]
+        }
+        create: {
+          args: Prisma.EsimProductDestinationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductDestinationPayload>
+        }
+        createMany: {
+          args: Prisma.EsimProductDestinationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EsimProductDestinationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductDestinationPayload>[]
+        }
+        delete: {
+          args: Prisma.EsimProductDestinationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductDestinationPayload>
+        }
+        update: {
+          args: Prisma.EsimProductDestinationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductDestinationPayload>
+        }
+        deleteMany: {
+          args: Prisma.EsimProductDestinationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EsimProductDestinationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EsimProductDestinationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductDestinationPayload>[]
+        }
+        upsert: {
+          args: Prisma.EsimProductDestinationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductDestinationPayload>
+        }
+        aggregate: {
+          args: Prisma.EsimProductDestinationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEsimProductDestination>
+        }
+        groupBy: {
+          args: Prisma.EsimProductDestinationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EsimProductDestinationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EsimProductDestinationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EsimProductDestinationCountAggregateOutputType> | number
+        }
+      }
+    }
+    EsimProduct: {
+      payload: Prisma.$EsimProductPayload<ExtArgs>
+      fields: Prisma.EsimProductFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EsimProductFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EsimProductFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductPayload>
+        }
+        findFirst: {
+          args: Prisma.EsimProductFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EsimProductFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductPayload>
+        }
+        findMany: {
+          args: Prisma.EsimProductFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductPayload>[]
+        }
+        create: {
+          args: Prisma.EsimProductCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductPayload>
+        }
+        createMany: {
+          args: Prisma.EsimProductCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EsimProductCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductPayload>[]
+        }
+        delete: {
+          args: Prisma.EsimProductDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductPayload>
+        }
+        update: {
+          args: Prisma.EsimProductUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductPayload>
+        }
+        deleteMany: {
+          args: Prisma.EsimProductDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EsimProductUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EsimProductUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductPayload>[]
+        }
+        upsert: {
+          args: Prisma.EsimProductUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductPayload>
+        }
+        aggregate: {
+          args: Prisma.EsimProductAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEsimProduct>
+        }
+        groupBy: {
+          args: Prisma.EsimProductGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EsimProductGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EsimProductCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EsimProductCountAggregateOutputType> | number
+        }
+      }
+    }
+    Setting: {
+      payload: Prisma.$SettingPayload<ExtArgs>
+      fields: Prisma.SettingFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SettingFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SettingPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SettingFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SettingPayload>
+        }
+        findFirst: {
+          args: Prisma.SettingFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SettingPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SettingFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SettingPayload>
+        }
+        findMany: {
+          args: Prisma.SettingFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SettingPayload>[]
+        }
+        create: {
+          args: Prisma.SettingCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SettingPayload>
+        }
+        createMany: {
+          args: Prisma.SettingCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SettingCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SettingPayload>[]
+        }
+        delete: {
+          args: Prisma.SettingDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SettingPayload>
+        }
+        update: {
+          args: Prisma.SettingUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SettingPayload>
+        }
+        deleteMany: {
+          args: Prisma.SettingDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SettingUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SettingUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SettingPayload>[]
+        }
+        upsert: {
+          args: Prisma.SettingUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SettingPayload>
+        }
+        aggregate: {
+          args: Prisma.SettingAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSetting>
+        }
+        groupBy: {
+          args: Prisma.SettingGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SettingGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SettingCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SettingCountAggregateOutputType> | number
+        }
+      }
+    }
+  }
 } & {
   other: {
     payload: any
@@ -455,7 +905,285 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+export const CurrencyScalarFieldEnum = {
+  id: 'id',
+  fromCurrency: 'fromCurrency',
+  toCurrency: 'toCurrency',
+  exchangeRate: 'exchangeRate',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
 
+export type CurrencyScalarFieldEnum = (typeof CurrencyScalarFieldEnum)[keyof typeof CurrencyScalarFieldEnum]
+
+
+export const EsimCardTypeScalarFieldEnum = {
+  id: 'id',
+  cardType: 'cardType',
+  timeZone: 'timeZone',
+  renewFlag: 'renewFlag',
+  supportGetUsage: 'supportGetUsage',
+  renewCount: 'renewCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EsimCardTypeScalarFieldEnum = (typeof EsimCardTypeScalarFieldEnum)[keyof typeof EsimCardTypeScalarFieldEnum]
+
+
+export const EsimDestinationScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  countryCodes: 'countryCodes',
+  isActive: 'isActive',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EsimDestinationScalarFieldEnum = (typeof EsimDestinationScalarFieldEnum)[keyof typeof EsimDestinationScalarFieldEnum]
+
+
+export const EsimProductDestinationScalarFieldEnum = {
+  productId: 'productId',
+  destinationId: 'destinationId'
+} as const
+
+export type EsimProductDestinationScalarFieldEnum = (typeof EsimProductDestinationScalarFieldEnum)[keyof typeof EsimProductDestinationScalarFieldEnum]
+
+
+export const EsimProductScalarFieldEnum = {
+  id: 'id',
+  productCode: 'productCode',
+  productName: 'productName',
+  productType: 'productType',
+  countryCodeList: 'countryCodeList',
+  mccList: 'mccList',
+  netPrice: 'netPrice',
+  providerCurrency: 'providerCurrency',
+  periodType: 'periodType',
+  usagePeriod: 'usagePeriod',
+  validityPeriod: 'validityPeriod',
+  dataLimited: 'dataLimited',
+  dataTotal: 'dataTotal',
+  dataUnit: 'dataUnit',
+  highSpeed: 'highSpeed',
+  limitSpeed: 'limitSpeed',
+  activeType: 'activeType',
+  ruleDesc: 'ruleDesc',
+  cardType: 'cardType',
+  providerLastModifiedAt: 'providerLastModifiedAt',
+  providerRawData: 'providerRawData',
+  internalName: 'internalName',
+  internalDescription: 'internalDescription',
+  internalNotes: 'internalNotes',
+  pricingMode: 'pricingMode',
+  markupMultiplier: 'markupMultiplier',
+  sellingPrice: 'sellingPrice',
+  sellingCurrency: 'sellingCurrency',
+  isActive: 'isActive',
+  syncedAt: 'syncedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EsimProductScalarFieldEnum = (typeof EsimProductScalarFieldEnum)[keyof typeof EsimProductScalarFieldEnum]
+
+
+export const SettingScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  label: 'label',
+  value: 'value',
+  description: 'description',
+  category: 'category',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SettingScalarFieldEnum = (typeof SettingScalarFieldEnum)[keyof typeof SettingScalarFieldEnum]
+
+
+export const SortOrder = {
+  asc: 'asc',
+  desc: 'desc'
+} as const
+
+export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+
+/**
+ * Field references
+ */
+
+
+/**
+ * Reference to a field of type 'String'
+ */
+export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
+    
+
+
+/**
+ * Reference to a field of type 'String[]'
+ */
+export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal'
+ */
+export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal[]'
+ */
+export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
+ * Reference to a field of type 'DateTime'
+ */
+export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
+    
+
+
+/**
+ * Reference to a field of type 'DateTime[]'
+ */
+export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Int'
+ */
+export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+/**
+ * Reference to a field of type 'Int[]'
+ */
+export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'EsimProductType'
+ */
+export type EnumEsimProductTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EsimProductType'>
+    
+
+
+/**
+ * Reference to a field of type 'EsimProductType[]'
+ */
+export type ListEnumEsimProductTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EsimProductType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'EsimActivationType'
+ */
+export type EnumEsimActivationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EsimActivationType'>
+    
+
+
+/**
+ * Reference to a field of type 'EsimActivationType[]'
+ */
+export type ListEnumEsimActivationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EsimActivationType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
+ * Reference to a field of type 'EsimPricingMode'
+ */
+export type EnumEsimPricingModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EsimPricingMode'>
+    
+
+
+/**
+ * Reference to a field of type 'EsimPricingMode[]'
+ */
+export type ListEnumEsimPricingModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EsimPricingMode[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Float'
+ */
+export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+/**
+ * Reference to a field of type 'Float[]'
+ */
+export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
 
 /**
  * Batch Payload for updateMany & deleteMany & createMany
@@ -607,7 +1335,14 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
  * Learn more about driver adapters: https://pris.ly/d/driver-adapters
  */
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
-export type GlobalOmitConfig = {}
+export type GlobalOmitConfig = {
+  currency?: Prisma.CurrencyOmit
+  esimCardType?: Prisma.EsimCardTypeOmit
+  esimDestination?: Prisma.EsimDestinationOmit
+  esimProductDestination?: Prisma.EsimProductDestinationOmit
+  esimProduct?: Prisma.EsimProductOmit
+  setting?: Prisma.SettingOmit
+}
 
 /* Types for Logging */
 export type LogLevel = 'info' | 'query' | 'warn' | 'error'

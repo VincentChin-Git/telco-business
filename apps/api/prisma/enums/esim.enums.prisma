@@ -1,0 +1,14 @@
+enum EsimProductType {
+    DAILY_PACK
+    DATA_PACK
+}
+
+enum EsimActivationType {
+    AUTO_ACTIVATE
+    ACTIVATE_ON_ORDER
+}
+
+enum EsimPricingMode {
+    AUTOMATIC
+    MANUAL
+}

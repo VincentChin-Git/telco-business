@@ -9,7 +9,25 @@
 * 🟢 You can import this file directly.
 */
 
+export const EsimProductType = {
+  DAILY_PACK: 'DAILY_PACK',
+  DATA_PACK: 'DATA_PACK'
+} as const
+
+export type EsimProductType = (typeof EsimProductType)[keyof typeof EsimProductType]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const EsimActivationType = {
+  AUTO_ACTIVATE: 'AUTO_ACTIVATE',
+  ACTIVATE_ON_ORDER: 'ACTIVATE_ON_ORDER'
+} as const
+
+export type EsimActivationType = (typeof EsimActivationType)[keyof typeof EsimActivationType]
+
+
+export const EsimPricingMode = {
+  AUTOMATIC: 'AUTOMATIC',
+  MANUAL: 'MANUAL'
+} as const
+
+export type EsimPricingMode = (typeof EsimPricingMode)[keyof typeof EsimPricingMode]
