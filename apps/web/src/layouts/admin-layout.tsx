@@ -1,4 +1,9 @@
-import { DashboardOutlined, DollarOutlined, MobileOutlined } from '@ant-design/icons';
+import {
+  DashboardOutlined,
+  DollarOutlined,
+  HistoryOutlined,
+  MobileOutlined,
+} from '@ant-design/icons';
 
 import { Layout, Menu } from 'antd';
 import { Link, Outlet, useLocation } from 'react-router';
@@ -34,6 +39,11 @@ export function AdminLayout() {
               key: '/admin/currencies',
               icon: <DollarOutlined />,
               label: <Link to="/admin/currencies">Currencies</Link>,
+            },
+            {
+              key: '/admin/esim-product-sync-reports',
+              icon: <HistoryOutlined />,
+              label: <Link to="/admin/esim-product-sync-reports">eSIM Sync Reports</Link>,
             },
           ]}
         />

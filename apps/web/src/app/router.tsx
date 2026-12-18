@@ -6,6 +6,8 @@ import {
   DashboardPage,
   EsimProductDetailPage,
   EsimProductListPage,
+  EsimProductSyncReportDetailPage,
+  EsimProductSyncReportListPage,
 } from '@/pages';
 
 export const router = createBrowserRouter([
@@ -28,6 +30,14 @@ export const router = createBrowserRouter([
           {
             path: 'esim-products',
             element: <EsimProductListPage />,
+          },
+          {
+            path: 'esim-product-sync-reports/:id',
+            element: <EsimProductSyncReportDetailPage />,
+          },
+          {
+            path: 'esim-product-sync-reports',
+            element: <EsimProductSyncReportListPage />,
           },
         ],
       },

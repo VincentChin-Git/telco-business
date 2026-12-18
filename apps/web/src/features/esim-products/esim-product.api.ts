@@ -3,6 +3,7 @@ import {
   listEsimProductsResponseSchema,
   updateEsimProductResponseSchema,
   type EsimProductResponse,
+  type GetEsimProductResponse,
   type ListEsimProductsQuery,
   type ListEsimProductsResponse,
   type UpdateEsimProductRequest,
@@ -19,7 +20,7 @@ export const esimProductApi = {
     return listEsimProductsResponseSchema.parse(data);
   },
 
-  async getById(id: string): Promise<EsimProductResponse | null> {
+  async getById(id: string): Promise<GetEsimProductResponse['data']> {
     const { data } = await apiClient.get(`${ENDPOINT}/${id}`);
 
     return getEsimProductResponseSchema.parse(data).data;
