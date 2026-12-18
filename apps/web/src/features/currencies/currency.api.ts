@@ -13,26 +13,30 @@ import {
 
 import { apiClient } from '@/lib';
 
-export async function listCurrencies(query: ListCurrencyQuery): Promise<ListCurrencyResponse> {
-  const { data } = await apiClient.get('/currencies', {
-    params: query,
-  });
+const ENDPOINT = '/currencies';
 
-  return listCurrencyResponseSchema.parse(data);
-}
+export const currencyApi = {
+  async list(params: ListCurrencyQuery): Promise<ListCurrencyResponse> {
+    const { data } = await apiClient.get(ENDPOINT, {
+      params,
+    });
 
-export async function createCurrency(request: CreateCurrencyRequest): Promise<CurrencyResponse> {
-  const payload = createCurrencyRequestSchema.parse(request);
+    return listCurrencyResponseSchema.parse(data);
+  },
 
-  const { data } = await apiClient.post('/currencies', payload);
+  async create(request: CreateCurrencyRequest): Promise<CurrencyResponse> {
+    const payload = createCurrencyRequestSchema.parse(request);
 
-  return createCurrencyResponseSchema.parse(data).data;
-}
+    const { data } = await apiClient.post(ENDPOINT, payload);
 
-export async function updateCurrency(request: UpdateCurrencyRequest): Promise<CurrencyResponse> {
-  const payload = updateCurrencyRequestSchema.parse(request);
+    return createCurrencyResponseSchema.parse(data).data;
+  },
 
-  const { data } = await apiClient.put('/currencies', payload);
+  async update(request: UpdateCurrencyRequest): Promise<CurrencyResponse> {
+    const payload = updateCurrencyRequestSchema.parse(request);
 
-  return updateCurrencyResponseSchema.parse(data).data;
-}
+    const { data } = await apiClient.put(ENDPOINT, payload);
+
+    return updateCurrencyResponseSchema.parse(data).data;
+  },
+};

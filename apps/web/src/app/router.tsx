@@ -1,17 +1,18 @@
-import { createBrowserRouter, Navigate } from 'react-router';
+import { createBrowserRouter } from 'react-router';
 
 import { AdminLayout } from '@/layouts';
-import { CurrencyListPage, DashboardPage } from '@/pages';
+import {
+  CurrencyListPage,
+  DashboardPage,
+  EsimProductDetailPage,
+  EsimProductListPage,
+} from '@/pages';
 
 export const router = createBrowserRouter([
   {
     path: '/',
     element: <AdminLayout />,
     children: [
-      {
-        index: true,
-        element: <Navigate to="/currencies" replace />,
-      },
       {
         path: 'admin',
         children: [
@@ -22,6 +23,11 @@ export const router = createBrowserRouter([
           {
             path: 'dashboard',
             element: <DashboardPage />,
+          },
+          { path: 'esim-products/:id', element: <EsimProductDetailPage /> },
+          {
+            path: 'esim-products',
+            element: <EsimProductListPage />,
           },
         ],
       },

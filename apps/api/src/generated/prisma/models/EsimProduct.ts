@@ -31,9 +31,7 @@ export type EsimProductAvgAggregateOutputType = {
   periodType: number | null
   usagePeriod: number | null
   validityPeriod: number | null
-  dataTotal: runtime.Decimal | null
-  highSpeed: runtime.Decimal | null
-  limitSpeed: runtime.Decimal | null
+  dataTotal: number | null
   markupMultiplier: runtime.Decimal | null
   sellingPrice: runtime.Decimal | null
 }
@@ -43,9 +41,7 @@ export type EsimProductSumAggregateOutputType = {
   periodType: number | null
   usagePeriod: number | null
   validityPeriod: number | null
-  dataTotal: runtime.Decimal | null
-  highSpeed: runtime.Decimal | null
-  limitSpeed: runtime.Decimal | null
+  dataTotal: number | null
   markupMultiplier: runtime.Decimal | null
   sellingPrice: runtime.Decimal | null
 }
@@ -61,10 +57,10 @@ export type EsimProductMinAggregateOutputType = {
   usagePeriod: number | null
   validityPeriod: number | null
   dataLimited: string | null
-  dataTotal: runtime.Decimal | null
+  dataTotal: number | null
   dataUnit: string | null
-  highSpeed: runtime.Decimal | null
-  limitSpeed: runtime.Decimal | null
+  highSpeed: string | null
+  limitSpeed: string | null
   activeType: $Enums.EsimActivationType | null
   ruleDesc: string | null
   cardType: string | null
@@ -93,10 +89,10 @@ export type EsimProductMaxAggregateOutputType = {
   usagePeriod: number | null
   validityPeriod: number | null
   dataLimited: string | null
-  dataTotal: runtime.Decimal | null
+  dataTotal: number | null
   dataUnit: string | null
-  highSpeed: runtime.Decimal | null
-  limitSpeed: runtime.Decimal | null
+  highSpeed: string | null
+  limitSpeed: string | null
   activeType: $Enums.EsimActivationType | null
   ruleDesc: string | null
   cardType: string | null
@@ -157,8 +153,6 @@ export type EsimProductAvgAggregateInputType = {
   usagePeriod?: true
   validityPeriod?: true
   dataTotal?: true
-  highSpeed?: true
-  limitSpeed?: true
   markupMultiplier?: true
   sellingPrice?: true
 }
@@ -169,8 +163,6 @@ export type EsimProductSumAggregateInputType = {
   usagePeriod?: true
   validityPeriod?: true
   dataTotal?: true
-  highSpeed?: true
-  limitSpeed?: true
   markupMultiplier?: true
   sellingPrice?: true
 }
@@ -374,10 +366,10 @@ export type EsimProductGroupByOutputType = {
   usagePeriod: number
   validityPeriod: number
   dataLimited: string
-  dataTotal: runtime.Decimal | null
+  dataTotal: number | null
   dataUnit: string | null
-  highSpeed: runtime.Decimal | null
-  limitSpeed: runtime.Decimal | null
+  highSpeed: string | null
+  limitSpeed: string | null
   activeType: $Enums.EsimActivationType
   ruleDesc: string
   cardType: string | null
@@ -432,10 +424,10 @@ export type EsimProductWhereInput = {
   usagePeriod?: Prisma.IntFilter<"EsimProduct"> | number
   validityPeriod?: Prisma.IntFilter<"EsimProduct"> | number
   dataLimited?: Prisma.StringFilter<"EsimProduct"> | string
-  dataTotal?: Prisma.DecimalNullableFilter<"EsimProduct"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dataTotal?: Prisma.IntNullableFilter<"EsimProduct"> | number | null
   dataUnit?: Prisma.StringNullableFilter<"EsimProduct"> | string | null
-  highSpeed?: Prisma.DecimalNullableFilter<"EsimProduct"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  limitSpeed?: Prisma.DecimalNullableFilter<"EsimProduct"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highSpeed?: Prisma.StringNullableFilter<"EsimProduct"> | string | null
+  limitSpeed?: Prisma.StringNullableFilter<"EsimProduct"> | string | null
   activeType?: Prisma.EnumEsimActivationTypeFilter<"EsimProduct"> | $Enums.EsimActivationType
   ruleDesc?: Prisma.StringFilter<"EsimProduct"> | string
   cardType?: Prisma.StringNullableFilter<"EsimProduct"> | string | null
@@ -509,10 +501,10 @@ export type EsimProductWhereUniqueInput = Prisma.AtLeast<{
   usagePeriod?: Prisma.IntFilter<"EsimProduct"> | number
   validityPeriod?: Prisma.IntFilter<"EsimProduct"> | number
   dataLimited?: Prisma.StringFilter<"EsimProduct"> | string
-  dataTotal?: Prisma.DecimalNullableFilter<"EsimProduct"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dataTotal?: Prisma.IntNullableFilter<"EsimProduct"> | number | null
   dataUnit?: Prisma.StringNullableFilter<"EsimProduct"> | string | null
-  highSpeed?: Prisma.DecimalNullableFilter<"EsimProduct"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  limitSpeed?: Prisma.DecimalNullableFilter<"EsimProduct"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highSpeed?: Prisma.StringNullableFilter<"EsimProduct"> | string | null
+  limitSpeed?: Prisma.StringNullableFilter<"EsimProduct"> | string | null
   activeType?: Prisma.EnumEsimActivationTypeFilter<"EsimProduct"> | $Enums.EsimActivationType
   ruleDesc?: Prisma.StringFilter<"EsimProduct"> | string
   cardType?: Prisma.StringNullableFilter<"EsimProduct"> | string | null
@@ -589,10 +581,10 @@ export type EsimProductScalarWhereWithAggregatesInput = {
   usagePeriod?: Prisma.IntWithAggregatesFilter<"EsimProduct"> | number
   validityPeriod?: Prisma.IntWithAggregatesFilter<"EsimProduct"> | number
   dataLimited?: Prisma.StringWithAggregatesFilter<"EsimProduct"> | string
-  dataTotal?: Prisma.DecimalNullableWithAggregatesFilter<"EsimProduct"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dataTotal?: Prisma.IntNullableWithAggregatesFilter<"EsimProduct"> | number | null
   dataUnit?: Prisma.StringNullableWithAggregatesFilter<"EsimProduct"> | string | null
-  highSpeed?: Prisma.DecimalNullableWithAggregatesFilter<"EsimProduct"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  limitSpeed?: Prisma.DecimalNullableWithAggregatesFilter<"EsimProduct"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highSpeed?: Prisma.StringNullableWithAggregatesFilter<"EsimProduct"> | string | null
+  limitSpeed?: Prisma.StringNullableWithAggregatesFilter<"EsimProduct"> | string | null
   activeType?: Prisma.EnumEsimActivationTypeWithAggregatesFilter<"EsimProduct"> | $Enums.EsimActivationType
   ruleDesc?: Prisma.StringWithAggregatesFilter<"EsimProduct"> | string
   cardType?: Prisma.StringNullableWithAggregatesFilter<"EsimProduct"> | string | null
@@ -624,10 +616,10 @@ export type EsimProductCreateInput = {
   usagePeriod: number
   validityPeriod: number
   dataLimited: string
-  dataTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dataTotal?: number | null
   dataUnit?: string | null
-  highSpeed?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  limitSpeed?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highSpeed?: string | null
+  limitSpeed?: string | null
   activeType: $Enums.EsimActivationType
   ruleDesc: string
   providerLastModifiedAt?: Date | string | null
@@ -660,10 +652,10 @@ export type EsimProductUncheckedCreateInput = {
   usagePeriod: number
   validityPeriod: number
   dataLimited: string
-  dataTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dataTotal?: number | null
   dataUnit?: string | null
-  highSpeed?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  limitSpeed?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highSpeed?: string | null
+  limitSpeed?: string | null
   activeType: $Enums.EsimActivationType
   ruleDesc: string
   cardType?: string | null
@@ -696,10 +688,10 @@ export type EsimProductUpdateInput = {
   usagePeriod?: Prisma.IntFieldUpdateOperationsInput | number
   validityPeriod?: Prisma.IntFieldUpdateOperationsInput | number
   dataLimited?: Prisma.StringFieldUpdateOperationsInput | string
-  dataTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dataTotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   dataUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  highSpeed?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  limitSpeed?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highSpeed?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  limitSpeed?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeType?: Prisma.EnumEsimActivationTypeFieldUpdateOperationsInput | $Enums.EsimActivationType
   ruleDesc?: Prisma.StringFieldUpdateOperationsInput | string
   providerLastModifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -732,10 +724,10 @@ export type EsimProductUncheckedUpdateInput = {
   usagePeriod?: Prisma.IntFieldUpdateOperationsInput | number
   validityPeriod?: Prisma.IntFieldUpdateOperationsInput | number
   dataLimited?: Prisma.StringFieldUpdateOperationsInput | string
-  dataTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dataTotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   dataUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  highSpeed?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  limitSpeed?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highSpeed?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  limitSpeed?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeType?: Prisma.EnumEsimActivationTypeFieldUpdateOperationsInput | $Enums.EsimActivationType
   ruleDesc?: Prisma.StringFieldUpdateOperationsInput | string
   cardType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -768,10 +760,10 @@ export type EsimProductCreateManyInput = {
   usagePeriod: number
   validityPeriod: number
   dataLimited: string
-  dataTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dataTotal?: number | null
   dataUnit?: string | null
-  highSpeed?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  limitSpeed?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highSpeed?: string | null
+  limitSpeed?: string | null
   activeType: $Enums.EsimActivationType
   ruleDesc: string
   cardType?: string | null
@@ -803,10 +795,10 @@ export type EsimProductUpdateManyMutationInput = {
   usagePeriod?: Prisma.IntFieldUpdateOperationsInput | number
   validityPeriod?: Prisma.IntFieldUpdateOperationsInput | number
   dataLimited?: Prisma.StringFieldUpdateOperationsInput | string
-  dataTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dataTotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   dataUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  highSpeed?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  limitSpeed?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highSpeed?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  limitSpeed?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeType?: Prisma.EnumEsimActivationTypeFieldUpdateOperationsInput | $Enums.EsimActivationType
   ruleDesc?: Prisma.StringFieldUpdateOperationsInput | string
   providerLastModifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -837,10 +829,10 @@ export type EsimProductUncheckedUpdateManyInput = {
   usagePeriod?: Prisma.IntFieldUpdateOperationsInput | number
   validityPeriod?: Prisma.IntFieldUpdateOperationsInput | number
   dataLimited?: Prisma.StringFieldUpdateOperationsInput | string
-  dataTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dataTotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   dataUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  highSpeed?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  limitSpeed?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highSpeed?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  limitSpeed?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeType?: Prisma.EnumEsimActivationTypeFieldUpdateOperationsInput | $Enums.EsimActivationType
   ruleDesc?: Prisma.StringFieldUpdateOperationsInput | string
   cardType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -915,8 +907,6 @@ export type EsimProductAvgOrderByAggregateInput = {
   usagePeriod?: Prisma.SortOrder
   validityPeriod?: Prisma.SortOrder
   dataTotal?: Prisma.SortOrder
-  highSpeed?: Prisma.SortOrder
-  limitSpeed?: Prisma.SortOrder
   markupMultiplier?: Prisma.SortOrder
   sellingPrice?: Prisma.SortOrder
 }
@@ -991,8 +981,6 @@ export type EsimProductSumOrderByAggregateInput = {
   usagePeriod?: Prisma.SortOrder
   validityPeriod?: Prisma.SortOrder
   dataTotal?: Prisma.SortOrder
-  highSpeed?: Prisma.SortOrder
-  limitSpeed?: Prisma.SortOrder
   markupMultiplier?: Prisma.SortOrder
   sellingPrice?: Prisma.SortOrder
 }
@@ -1075,32 +1063,8 @@ export type EsimProductUpdatemccListInput = {
   push?: string | string[]
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
-export type NullableDecimalFieldUpdateOperationsInput = {
-  set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
-}
-
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type EnumEsimActivationTypeFieldUpdateOperationsInput = {
   set?: $Enums.EsimActivationType
-}
-
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
 }
 
 export type EnumEsimPricingModeFieldUpdateOperationsInput = {
@@ -1120,10 +1084,10 @@ export type EsimProductCreateWithoutCardInput = {
   usagePeriod: number
   validityPeriod: number
   dataLimited: string
-  dataTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dataTotal?: number | null
   dataUnit?: string | null
-  highSpeed?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  limitSpeed?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highSpeed?: string | null
+  limitSpeed?: string | null
   activeType: $Enums.EsimActivationType
   ruleDesc: string
   providerLastModifiedAt?: Date | string | null
@@ -1155,10 +1119,10 @@ export type EsimProductUncheckedCreateWithoutCardInput = {
   usagePeriod: number
   validityPeriod: number
   dataLimited: string
-  dataTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dataTotal?: number | null
   dataUnit?: string | null
-  highSpeed?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  limitSpeed?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highSpeed?: string | null
+  limitSpeed?: string | null
   activeType: $Enums.EsimActivationType
   ruleDesc: string
   providerLastModifiedAt?: Date | string | null
@@ -1219,10 +1183,10 @@ export type EsimProductScalarWhereInput = {
   usagePeriod?: Prisma.IntFilter<"EsimProduct"> | number
   validityPeriod?: Prisma.IntFilter<"EsimProduct"> | number
   dataLimited?: Prisma.StringFilter<"EsimProduct"> | string
-  dataTotal?: Prisma.DecimalNullableFilter<"EsimProduct"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dataTotal?: Prisma.IntNullableFilter<"EsimProduct"> | number | null
   dataUnit?: Prisma.StringNullableFilter<"EsimProduct"> | string | null
-  highSpeed?: Prisma.DecimalNullableFilter<"EsimProduct"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  limitSpeed?: Prisma.DecimalNullableFilter<"EsimProduct"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highSpeed?: Prisma.StringNullableFilter<"EsimProduct"> | string | null
+  limitSpeed?: Prisma.StringNullableFilter<"EsimProduct"> | string | null
   activeType?: Prisma.EnumEsimActivationTypeFilter<"EsimProduct"> | $Enums.EsimActivationType
   ruleDesc?: Prisma.StringFilter<"EsimProduct"> | string
   cardType?: Prisma.StringNullableFilter<"EsimProduct"> | string | null
@@ -1254,10 +1218,10 @@ export type EsimProductCreateWithoutDestinationsInput = {
   usagePeriod: number
   validityPeriod: number
   dataLimited: string
-  dataTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dataTotal?: number | null
   dataUnit?: string | null
-  highSpeed?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  limitSpeed?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highSpeed?: string | null
+  limitSpeed?: string | null
   activeType: $Enums.EsimActivationType
   ruleDesc: string
   providerLastModifiedAt?: Date | string | null
@@ -1289,10 +1253,10 @@ export type EsimProductUncheckedCreateWithoutDestinationsInput = {
   usagePeriod: number
   validityPeriod: number
   dataLimited: string
-  dataTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dataTotal?: number | null
   dataUnit?: string | null
-  highSpeed?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  limitSpeed?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highSpeed?: string | null
+  limitSpeed?: string | null
   activeType: $Enums.EsimActivationType
   ruleDesc: string
   cardType?: string | null
@@ -1340,10 +1304,10 @@ export type EsimProductUpdateWithoutDestinationsInput = {
   usagePeriod?: Prisma.IntFieldUpdateOperationsInput | number
   validityPeriod?: Prisma.IntFieldUpdateOperationsInput | number
   dataLimited?: Prisma.StringFieldUpdateOperationsInput | string
-  dataTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dataTotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   dataUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  highSpeed?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  limitSpeed?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highSpeed?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  limitSpeed?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeType?: Prisma.EnumEsimActivationTypeFieldUpdateOperationsInput | $Enums.EsimActivationType
   ruleDesc?: Prisma.StringFieldUpdateOperationsInput | string
   providerLastModifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1375,10 +1339,10 @@ export type EsimProductUncheckedUpdateWithoutDestinationsInput = {
   usagePeriod?: Prisma.IntFieldUpdateOperationsInput | number
   validityPeriod?: Prisma.IntFieldUpdateOperationsInput | number
   dataLimited?: Prisma.StringFieldUpdateOperationsInput | string
-  dataTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dataTotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   dataUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  highSpeed?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  limitSpeed?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highSpeed?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  limitSpeed?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeType?: Prisma.EnumEsimActivationTypeFieldUpdateOperationsInput | $Enums.EsimActivationType
   ruleDesc?: Prisma.StringFieldUpdateOperationsInput | string
   cardType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1410,10 +1374,10 @@ export type EsimProductCreateManyCardInput = {
   usagePeriod: number
   validityPeriod: number
   dataLimited: string
-  dataTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dataTotal?: number | null
   dataUnit?: string | null
-  highSpeed?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  limitSpeed?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highSpeed?: string | null
+  limitSpeed?: string | null
   activeType: $Enums.EsimActivationType
   ruleDesc: string
   providerLastModifiedAt?: Date | string | null
@@ -1444,10 +1408,10 @@ export type EsimProductUpdateWithoutCardInput = {
   usagePeriod?: Prisma.IntFieldUpdateOperationsInput | number
   validityPeriod?: Prisma.IntFieldUpdateOperationsInput | number
   dataLimited?: Prisma.StringFieldUpdateOperationsInput | string
-  dataTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dataTotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   dataUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  highSpeed?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  limitSpeed?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highSpeed?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  limitSpeed?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeType?: Prisma.EnumEsimActivationTypeFieldUpdateOperationsInput | $Enums.EsimActivationType
   ruleDesc?: Prisma.StringFieldUpdateOperationsInput | string
   providerLastModifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1479,10 +1443,10 @@ export type EsimProductUncheckedUpdateWithoutCardInput = {
   usagePeriod?: Prisma.IntFieldUpdateOperationsInput | number
   validityPeriod?: Prisma.IntFieldUpdateOperationsInput | number
   dataLimited?: Prisma.StringFieldUpdateOperationsInput | string
-  dataTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dataTotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   dataUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  highSpeed?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  limitSpeed?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highSpeed?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  limitSpeed?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeType?: Prisma.EnumEsimActivationTypeFieldUpdateOperationsInput | $Enums.EsimActivationType
   ruleDesc?: Prisma.StringFieldUpdateOperationsInput | string
   providerLastModifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1514,10 +1478,10 @@ export type EsimProductUncheckedUpdateManyWithoutCardInput = {
   usagePeriod?: Prisma.IntFieldUpdateOperationsInput | number
   validityPeriod?: Prisma.IntFieldUpdateOperationsInput | number
   dataLimited?: Prisma.StringFieldUpdateOperationsInput | string
-  dataTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dataTotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   dataUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  highSpeed?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  limitSpeed?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highSpeed?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  limitSpeed?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeType?: Prisma.EnumEsimActivationTypeFieldUpdateOperationsInput | $Enums.EsimActivationType
   ruleDesc?: Prisma.StringFieldUpdateOperationsInput | string
   providerLastModifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1743,10 +1707,10 @@ export type $EsimProductPayload<ExtArgs extends runtime.Types.Extensions.Interna
     usagePeriod: number
     validityPeriod: number
     dataLimited: string
-    dataTotal: runtime.Decimal | null
+    dataTotal: number | null
     dataUnit: string | null
-    highSpeed: runtime.Decimal | null
-    limitSpeed: runtime.Decimal | null
+    highSpeed: string | null
+    limitSpeed: string | null
     activeType: $Enums.EsimActivationType
     ruleDesc: string
     cardType: string | null
@@ -2200,10 +2164,10 @@ export interface EsimProductFieldRefs {
   readonly usagePeriod: Prisma.FieldRef<"EsimProduct", 'Int'>
   readonly validityPeriod: Prisma.FieldRef<"EsimProduct", 'Int'>
   readonly dataLimited: Prisma.FieldRef<"EsimProduct", 'String'>
-  readonly dataTotal: Prisma.FieldRef<"EsimProduct", 'Decimal'>
+  readonly dataTotal: Prisma.FieldRef<"EsimProduct", 'Int'>
   readonly dataUnit: Prisma.FieldRef<"EsimProduct", 'String'>
-  readonly highSpeed: Prisma.FieldRef<"EsimProduct", 'Decimal'>
-  readonly limitSpeed: Prisma.FieldRef<"EsimProduct", 'Decimal'>
+  readonly highSpeed: Prisma.FieldRef<"EsimProduct", 'String'>
+  readonly limitSpeed: Prisma.FieldRef<"EsimProduct", 'String'>
   readonly activeType: Prisma.FieldRef<"EsimProduct", 'EsimActivationType'>
   readonly ruleDesc: Prisma.FieldRef<"EsimProduct", 'String'>
   readonly cardType: Prisma.FieldRef<"EsimProduct", 'String'>

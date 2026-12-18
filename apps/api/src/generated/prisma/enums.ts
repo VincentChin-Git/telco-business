@@ -31,3 +31,12 @@ export const EsimPricingMode = {
 } as const
 
 export type EsimPricingMode = (typeof EsimPricingMode)[keyof typeof EsimPricingMode]
+
+
+export const EsimSyncStatus = {
+  SUCCESS: 'SUCCESS',
+  FAILED: 'FAILED',
+  PARTIAL_SUCCESS: 'PARTIAL_SUCCESS'
+} as const
+
+export type EsimSyncStatus = (typeof EsimSyncStatus)[keyof typeof EsimSyncStatus]

@@ -38,6 +38,11 @@ export type EsimDestination = Prisma.EsimDestinationModel
  */
 export type EsimProductDestination = Prisma.EsimProductDestinationModel
 /**
+ * Model EsimProductSyncReport
+ * 
+ */
+export type EsimProductSyncReport = Prisma.EsimProductSyncReportModel
+/**
  * Model EsimProduct
  * 
  */

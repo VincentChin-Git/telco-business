@@ -76,7 +76,12 @@ export function CurrencyListPage() {
       key: 'actions',
       width: 100,
       render: (_value, record) => (
-        <Button type="text" icon={<EditOutlined />} onClick={() => handleEdit(record)} />
+        <Button
+          type="link"
+          size="small"
+          icon={<EditOutlined />}
+          onClick={() => handleEdit(record)}
+        />
       ),
     },
   ];

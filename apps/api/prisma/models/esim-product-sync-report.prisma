@@ -1,0 +1,32 @@
+model EsimProductSyncReport {
+    id String @id @default(cuid())
+
+    // Sync statistics
+    totalFetched         Int @default(0) @map("total_fetched")
+    created              Int @default(0)
+    updated              Int @default(0)
+    cardsSynced          Int @default(0) @map("cards_synced")
+    cardsSyncedFailCount Int @default(0) @map("cards_synced_fail_count")
+    pagesFetched         Int @default(0) @map("pages_fetched")
+
+    // Detailed sync results
+    cardsSyncedFail      Json     @default("[]") @map("cards_synced_fail")
+    unmappedCountryCodes String[] @default([]) @map("unmapped_country_codes")
+    createdProductCodes  String[] @default([]) @map("created_product_codes")
+    changedProducts      Json     @default("[]") @map("changed_products")
+
+    // Execution information
+    startedAt   DateTime  @map("started_at")
+    completedAt DateTime? @map("completed_at")
+    durationMs  Int?      @map("duration_ms")
+
+    // Optional execution status and error information
+    status       EsimSyncStatus  @default(SUCCESS)
+    errorMessage String? @map("error_message")
+
+    createdAt DateTime @default(now()) @map("created_at")
+
+    @@index([createdAt])
+    @@index([status, createdAt])
+    @@map("esim_product_sync_reports")
+}

@@ -55,6 +55,7 @@ export const ModelName = {
   EsimCardType: 'EsimCardType',
   EsimDestination: 'EsimDestination',
   EsimProductDestination: 'EsimProductDestination',
+  EsimProductSyncReport: 'EsimProductSyncReport',
   EsimProduct: 'EsimProduct',
   Setting: 'Setting'
 } as const
@@ -124,6 +125,29 @@ export const EsimProductDestinationScalarFieldEnum = {
 export type EsimProductDestinationScalarFieldEnum = (typeof EsimProductDestinationScalarFieldEnum)[keyof typeof EsimProductDestinationScalarFieldEnum]
 
 
+export const EsimProductSyncReportScalarFieldEnum = {
+  id: 'id',
+  totalFetched: 'totalFetched',
+  created: 'created',
+  updated: 'updated',
+  cardsSynced: 'cardsSynced',
+  cardsSyncedFailCount: 'cardsSyncedFailCount',
+  pagesFetched: 'pagesFetched',
+  cardsSyncedFail: 'cardsSyncedFail',
+  unmappedCountryCodes: 'unmappedCountryCodes',
+  createdProductCodes: 'createdProductCodes',
+  changedProducts: 'changedProducts',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  durationMs: 'durationMs',
+  status: 'status',
+  errorMessage: 'errorMessage',
+  createdAt: 'createdAt'
+} as const
+
+export type EsimProductSyncReportScalarFieldEnum = (typeof EsimProductSyncReportScalarFieldEnum)[keyof typeof EsimProductSyncReportScalarFieldEnum]
+
+
 export const EsimProductScalarFieldEnum = {
   id: 'id',
   productCode: 'productCode',
@@ -182,6 +206,13 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const NullableJsonNullValueInput = {

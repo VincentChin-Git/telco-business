@@ -8,6 +8,7 @@ import type {
   UpdateCurrencyRequest,
   UpdateCurrencyResponse,
 } from '@telco/shared';
+import { isPrismaUniqueConstraintError } from './prisma.error';
 
 export class CurrencyNotFoundError extends Error {
   constructor(fromCurrency: string, toCurrency: string) {
@@ -21,10 +22,6 @@ export class CurrencyAlreadyExistsError extends Error {
     super(`Currency pair ${fromCurrency}/${toCurrency} already exists.`);
     this.name = 'CurrencyAlreadyExistsError';
   }
-}
-
-function isPrismaUniqueConstraintError(error: unknown): boolean {
-  return typeof error === 'object' && error !== null && 'code' in error && error.code === 'P2002';
 }
 
 export class CurrencyService {

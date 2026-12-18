@@ -401,6 +401,7 @@ export const ModelName = {
   EsimCardType: 'EsimCardType',
   EsimDestination: 'EsimDestination',
   EsimProductDestination: 'EsimProductDestination',
+  EsimProductSyncReport: 'EsimProductSyncReport',
   EsimProduct: 'EsimProduct',
   Setting: 'Setting'
 } as const
@@ -418,7 +419,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "currency" | "esimCardType" | "esimDestination" | "esimProductDestination" | "esimProduct" | "setting"
+    modelProps: "currency" | "esimCardType" | "esimDestination" | "esimProductDestination" | "esimProductSyncReport" | "esimProduct" | "setting"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -718,6 +719,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    EsimProductSyncReport: {
+      payload: Prisma.$EsimProductSyncReportPayload<ExtArgs>
+      fields: Prisma.EsimProductSyncReportFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EsimProductSyncReportFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductSyncReportPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EsimProductSyncReportFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductSyncReportPayload>
+        }
+        findFirst: {
+          args: Prisma.EsimProductSyncReportFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductSyncReportPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EsimProductSyncReportFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductSyncReportPayload>
+        }
+        findMany: {
+          args: Prisma.EsimProductSyncReportFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductSyncReportPayload>[]
+        }
+        create: {
+          args: Prisma.EsimProductSyncReportCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductSyncReportPayload>
+        }
+        createMany: {
+          args: Prisma.EsimProductSyncReportCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EsimProductSyncReportCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductSyncReportPayload>[]
+        }
+        delete: {
+          args: Prisma.EsimProductSyncReportDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductSyncReportPayload>
+        }
+        update: {
+          args: Prisma.EsimProductSyncReportUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductSyncReportPayload>
+        }
+        deleteMany: {
+          args: Prisma.EsimProductSyncReportDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EsimProductSyncReportUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EsimProductSyncReportUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductSyncReportPayload>[]
+        }
+        upsert: {
+          args: Prisma.EsimProductSyncReportUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EsimProductSyncReportPayload>
+        }
+        aggregate: {
+          args: Prisma.EsimProductSyncReportAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEsimProductSyncReport>
+        }
+        groupBy: {
+          args: Prisma.EsimProductSyncReportGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EsimProductSyncReportGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EsimProductSyncReportCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EsimProductSyncReportCountAggregateOutputType> | number
+        }
+      }
+    }
     EsimProduct: {
       payload: Prisma.$EsimProductPayload<ExtArgs>
       fields: Prisma.EsimProductFieldRefs
@@ -954,6 +1029,29 @@ export const EsimProductDestinationScalarFieldEnum = {
 export type EsimProductDestinationScalarFieldEnum = (typeof EsimProductDestinationScalarFieldEnum)[keyof typeof EsimProductDestinationScalarFieldEnum]
 
 
+export const EsimProductSyncReportScalarFieldEnum = {
+  id: 'id',
+  totalFetched: 'totalFetched',
+  created: 'created',
+  updated: 'updated',
+  cardsSynced: 'cardsSynced',
+  cardsSyncedFailCount: 'cardsSyncedFailCount',
+  pagesFetched: 'pagesFetched',
+  cardsSyncedFail: 'cardsSyncedFail',
+  unmappedCountryCodes: 'unmappedCountryCodes',
+  createdProductCodes: 'createdProductCodes',
+  changedProducts: 'changedProducts',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  durationMs: 'durationMs',
+  status: 'status',
+  errorMessage: 'errorMessage',
+  createdAt: 'createdAt'
+} as const
+
+export type EsimProductSyncReportScalarFieldEnum = (typeof EsimProductSyncReportScalarFieldEnum)[keyof typeof EsimProductSyncReportScalarFieldEnum]
+
+
 export const EsimProductScalarFieldEnum = {
   id: 'id',
   productCode: 'productCode',
@@ -1012,6 +1110,13 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const NullableJsonNullValueInput = {
@@ -1117,6 +1222,34 @@ export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
+ * Reference to a field of type 'EsimSyncStatus'
+ */
+export type EnumEsimSyncStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EsimSyncStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'EsimSyncStatus[]'
+ */
+export type ListEnumEsimSyncStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EsimSyncStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'EsimProductType'
  */
 export type EnumEsimProductTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EsimProductType'>
@@ -1141,20 +1274,6 @@ export type EnumEsimActivationTypeFieldRefInput<$PrismaModel> = FieldRefInputTyp
  * Reference to a field of type 'EsimActivationType[]'
  */
 export type ListEnumEsimActivationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EsimActivationType[]'>
-    
-
-
-/**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -1340,6 +1459,7 @@ export type GlobalOmitConfig = {
   esimCardType?: Prisma.EsimCardTypeOmit
   esimDestination?: Prisma.EsimDestinationOmit
   esimProductDestination?: Prisma.EsimProductDestinationOmit
+  esimProductSyncReport?: Prisma.EsimProductSyncReportOmit
   esimProduct?: Prisma.EsimProductOmit
   setting?: Prisma.SettingOmit
 }

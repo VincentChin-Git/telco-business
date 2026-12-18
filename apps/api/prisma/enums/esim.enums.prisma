@@ -12,3 +12,9 @@ enum EsimPricingMode {
     AUTOMATIC
     MANUAL
 }
+
+enum EsimSyncStatus {
+    SUCCESS
+    FAILED
+    PARTIAL_SUCCESS
+}

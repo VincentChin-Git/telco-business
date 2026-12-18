@@ -10,7 +10,7 @@ model EsimProduct {
     mccList         String[] @map("mcc_list") // absent in json
 
     // Provider pricing
-    netPrice         Decimal @map("net_price") @db.Decimal(12, 6)
+    netPrice         Decimal @map("net_price") @db.Decimal(28, 2)
     providerCurrency String  @default("USD") @map("provider_currency")
 
     // Product validity
@@ -23,11 +23,11 @@ model EsimProduct {
     // Data allowance
     // Y = Limited, N = Unlimited
     dataLimited String   @map("data_limited")
-    dataTotal   Decimal? @map("data_total") @db.Decimal(12, 4)
+    dataTotal   Int? @map("data_total")
     dataUnit    String?  @map("data_unit")
 
-    highSpeed  Decimal? @map("high_speed") @db.Decimal(12, 4)
-    limitSpeed Decimal? @map("limit_speed") @db.Decimal(12, 4) // absent in json
+    highSpeed  String? @map("high_speed") 
+    limitSpeed String? @map("limit_speed") // absent in json
 
     // Activation
     activeType EsimActivationType @map("active_type")
@@ -60,7 +60,7 @@ model EsimProduct {
     destinations EsimProductDestination[]
 
     // Provider synchronisation
-    syncedAt DateTime? @map("synced_at")
+    syncedAt DateTime? @map("synced_at") // absent in json
 
     createdAt DateTime @default(now()) @map("created_at")
     updatedAt DateTime @updatedAt @map("updated_at")

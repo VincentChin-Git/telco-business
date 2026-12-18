@@ -1,5 +1,6 @@
 import { prisma, redisClient } from '@/lib';
 import { seedCurrencies } from './currency.seed.js';
+import { seedProducts } from './product.seed.js';
 
 export async function runSeeds(): Promise<void> {
   if (!redisClient.isOpen) {
@@ -16,8 +17,11 @@ export async function runSeeds(): Promise<void> {
   console.log('[Seed] Starting database seeding...');
 
   await seedCurrencies();
+  await seedProducts();
 
   console.log('[Seed] Database seeding completed.');
 }
 
 runSeeds();
+
+export * from './product.list';
