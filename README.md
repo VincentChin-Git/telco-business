@@ -255,14 +255,7 @@ docker --version
 docker compose version
 ```
 
-### 1. Clone the Repository
-
-```bash
-git clone <repository-url>
-cd telco-business
-```
-
-### 2. Install Dependencies
+### 1. Install Dependencies
 
 Install all monorepo dependencies from the root directory:
 
@@ -270,13 +263,13 @@ Install all monorepo dependencies from the root directory:
 pnpm install
 ```
 
-### 3. Configure Environment Variables
+### 2. Configure Environment Variables
 
 Create the environment files required by the backend and frontend.
 
 Refer to the Environment Configuration section below.
 
-### 4. Start Infrastructure Services
+### 3. Start Infrastructure Services
 
 Start PostgreSQL and Redis using Docker Compose:
 
@@ -290,15 +283,7 @@ Check running containers:
 docker compose ps
 ```
 
-### 5. Generate Prisma Client
-
-From the repository root:
-
-```bash
-pnpm --filter @telco/api db:generate
-```
-
-### 6. Run Database Migrations
+### 4. Run Database Migrations
 
 Apply existing migrations:
 
@@ -341,8 +326,6 @@ cp .env.example .env
 ```
 
 and update the variables accordingly.
-
-**Important:** Never commit real credentials, API secrets, or production environment variables to Git.
 
 ---
 
